@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300">
+  <defs>
+    <linearGradient id="eb" x1="0" x2="1"><stop offset="0" stop-color="#3a2d22"/><stop offset=".5" stop-color="#4a3a2c"/><stop offset="1" stop-color="#2c231b"/></linearGradient>
+    <linearGradient id="la" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2D79A"/><stop offset="1" stop-color="#A97E33"/></linearGradient>
+    <radialGradient id="luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#49D48E" stop-opacity=".55"/><stop offset="1" stop-color="#49D48E" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- arco del afinador -->
+  <g transform="translate(150 250)">
+    <circle r="120" fill="url(#luz)" opacity=".5"/>
+    <path d="M-108 0 A108 108 0 0 1 108 0" fill="none" stroke="#5a4b3d" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-10 -107.5 A108 108 0 0 1 10 -107.5" fill="none" stroke="#49D48E" stroke-width="7"/>
+    <g stroke="#8a7a66" stroke-width="2">
+      <line x1="-96" y1="-28" x2="-104" y2="-30"/><line x1="-74" y1="-66" x2="-80" y2="-72"/><line x1="-38" y1="-93" x2="-41" y2="-101"/>
+      <line x1="38" y1="-93" x2="41" y2="-101"/><line x1="74" y1="-66" x2="80" y2="-72"/><line x1="96" y1="-28" x2="104" y2="-30"/>
+    </g>
+    <line x1="0" y1="0" x2="6" y2="-96" stroke="url(#la)" stroke-width="5" stroke-linecap="round"/>
+    <circle r="9" fill="#C0953F"/>
+  </g>
+  <!-- clavijero -->
+  <g transform="translate(330 20) rotate(14)">
+    <path d="M30 0 h110 q14 0 14 14 v150 l-22 30 h-94 l-22 -30 v-150 q0 -14 14 -14z" fill="url(#eb)" stroke="#1D1813" stroke-width="2"/>
+    <rect x="44" y="194" width="82" height="110" fill="#2a2119"/>
+    <rect x="40" y="190" width="90" height="6" fill="#EFE3C9"/>
+    <g stroke="#E2C27A" stroke-width="1.6" opacity=".9">
+      <line x1="52" y1="196" x2="52" y2="300"/><line x1="66" y1="196" x2="66" y2="300"/><line x1="80" y1="196" x2="80" y2="300"/>
+      <line x1="94" y1="196" x2="94" y2="300"/><line x1="108" y1="196" x2="108" y2="300"/><line x1="122" y1="196" x2="122" y2="300"/>
+      <line x1="52" y1="196" x2="16" y2="40"/><line x1="66" y1="196" x2="16" y2="90"/><line x1="80" y1="196" x2="16" y2="140"/>
+      <line x1="94" y1="196" x2="154" y2="140"/><line x1="108" y1="196" x2="154" y2="90"/><line x1="122" y1="196" x2="154" y2="40"/>
+    </g>
+    <g fill="url(#la)" stroke="#7a5a22" stroke-width="1.2">
+      <ellipse cx="0" cy="40" rx="16" ry="10"/><ellipse cx="0" cy="90" rx="16" ry="10"/><ellipse cx="0" cy="140" rx="16" ry="10"/>
+      <ellipse cx="170" cy="40" rx="16" ry="10"/><ellipse cx="170" cy="90" rx="16" ry="10"/><ellipse cx="170" cy="140" rx="16" ry="10"/>
+    </g>
+    <g fill="#C0953F"><rect x="14" y="36" width="8" height="8"/><rect x="14" y="86" width="8" height="8"/><rect x="14" y="136" width="8" height="8"/>
+      <rect x="148" y="36" width="8" height="8"/><rect x="148" y="86" width="8" height="8"/><rect x="148" y="136" width="8" height="8"/></g>
+  </g>
+  <!-- diapasón de horquilla -->
+  <g transform="translate(470 120) rotate(-18)" fill="none" stroke="url(#la)" stroke-width="8" stroke-linecap="round">
+    <path d="M-14 -70 V20 a14 14 0 0 0 28 0 V-70"/>
+    <path d="M0 34 V110" stroke-width="9"/>
+  </g>
+  <g stroke="#E2C27A" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round">
+    <path d="M500 40 q10 10 0 20"/><path d="M510 32 q16 18 0 36"/>
+  </g>
+</svg>

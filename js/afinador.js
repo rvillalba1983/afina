@@ -41,7 +41,7 @@
 
   // Instrumentos que ofrece esta app (perfil) más «Mis afinaciones» como un instrumento más
   function instrumentos() {
-    const permitidos = M.PERFIL.instrumentos;
+    const permitidos = M.APP.instrumentos;
     const l = A.instrumentos.filter(i => !permitidos || permitidos.indexOf(i.id) >= 0);
     const p = Propias.todas();
     if (p.length) l.push({ id: 'propias', nombre: 'Mis afinaciones', familia: 'Mías', afinaciones: p.map(a => ({ id: a.id, nombre: a.nombre, notas: a.notas, propia: true })) });
@@ -144,7 +144,7 @@
 
     // ---------- estado ----------
     let vista = aj.get('afi-vista', 'aguja');
-    let insId = aj.get('afi-ins', M.PERFIL.instrumento || 'cromatico');
+    let insId = aj.get('afi-ins', M.APP.instrumento || 'cromatico');
     let afId = aj.get('afi-af', null);
     const selAf = $('.afi-af');
     let fija = null;          // índice de cuerda fija o null (automático)

@@ -238,7 +238,7 @@ details > summary::-webkit-details-marker { display: none; }
 @media (max-width: 760px) {
   .hero { padding-top: 40px; }
   .hero-texto { padding-right: 0; }
-  .taller { position: relative; right: auto; top: auto; display: block; width: min(360px, 90%); margin: 10px auto -6px; }
+  .taller { position: relative; right: auto; top: auto; display: block; width: min(260px, 70%); margin: 8px auto -4px; }
   .indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 10px; position: sticky; }
   .indice::-webkit-scrollbar { display: none; }
   .ind { flex: none; }

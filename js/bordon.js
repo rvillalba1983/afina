@@ -84,9 +84,9 @@
       $('.bor-grave').setAttribute('aria-pressed', grave);
       $('.bor-vol').value = vol;
       const n = N.nombre(midi());
-      $('.bor-estado').textContent = sonando
-        ? 'Sonando ' + n + (quinta ? ' con su quinta' : '') + ' · ' + N.frec(midi()).toFixed(1) + ' Hz'
-        : n + ' · ' + N.frec(midi()).toFixed(1) + ' Hz (La = ' + N.la + ' Hz)';
+      // las notas van aparte (sin traducir), separadas por « · »
+      $('.bor-estado').textContent = (sonando ? 'Sonando · ' + n + (quinta ? ' · con su quinta' : '') : n)
+        + ' · ' + N.frec(midi()).toFixed(1) + ' Hz' + (sonando ? '' : ' · La = ' + N.la + ' Hz');
       $('.bor-sostener .txt').textContent = sonando ? 'Parar el bordón' : 'Bordón continuo';
       $('.bor-sostener').classList.toggle('sonando', !!sonando);
       sec.classList.toggle('activo', !!sonando);
@@ -123,7 +123,7 @@
         sonando = { parar: () => voces.forEach(x => x.parar()), vol: nv => voces.forEach((x, i) => x.vol((0.36 * nv + 0.03) * (i ? 0.6 : 1))) };
       }
       M.despierto(true);
-      if (window.Movil) window.Movil.sonando(true, 'Bordón ' + N.nombre(m));
+      if (window.Movil) window.Movil.sonando(true, 'Bordón · ' + N.nombre(m));
       guardar();
     }
     function parar() {
