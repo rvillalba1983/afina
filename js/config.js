@@ -16,12 +16,5 @@ window.MusicaApp = {
 
   // Afinador: instrumentos que se ofrecen (ids de js/afinaciones.js; null = los 50) y el de partida
   instrumentos: null,
-  instrumento: 'cromatico',
-
-  hermanas: [
-    { nombre: 'Metrónomo flamenco', url: '/metronomo-flamenco/' },
-    { nombre: 'Metrónomo latino', url: '/metronomo-latino/' },
-    { nombre: 'Metrónomo de canción de autor', url: '/metronomo-cancion-autor/' },
-    { nombre: 'Metrónomo de estilos', url: '/metronomo-estilos/' }
-  ]
+  instrumento: 'cromatico'
 };
