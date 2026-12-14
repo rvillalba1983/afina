@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Skala besar",
 "Menor": "Skala kecil",
 "Cromática": "Skala berwarna",
-"Clavadas": "Pukulan"
+"Clavadas": "Pukulan",
+"Tono traído de Practica": "Nada dibawa dari Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Gamme majeure",
 "Menor": "Gamme mineure",
 "Cromática": "Gamme chromatique",
-"Clavadas": "Clics"
+"Clavadas": "Clics",
+"Tono traído de Practica": "Tonalité venue de Practica"
 });

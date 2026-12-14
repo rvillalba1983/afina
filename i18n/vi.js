@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "âm giai trưởng",
 "Menor": "thang âm thứ",
 "Cromática": "thang màu",
-"Clavadas": "Lượt truy cập"
+"Clavadas": "Lượt truy cập",
+"Tono traído de Practica": "Giọng mang từ Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Major skala",
 "Menor": "Mindre skala",
 "Cromática": "Kromatisk skala",
-"Clavadas": "Hits"
+"Clavadas": "Hits",
+"Tono traído de Practica": "Toneart hentet fra Practica"
 });

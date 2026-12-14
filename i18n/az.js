@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Böyük miqyas",
 "Menor": "Kiçik miqyas",
 "Cromática": "Xromatik miqyas",
-"Clavadas": "Xitlər"
+"Clavadas": "Xitlər",
+"Tono traído de Practica": "Practica-dan gələn ton"
 });

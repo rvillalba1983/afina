@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Nnukwu ọnụ ọgụgụ",
 "Menor": "Obere ọnụ ọgụgụ",
 "Cromática": "Ọnụ ọgụgụ chromatic",
-"Clavadas": "kụrụ"
+"Clavadas": "kụrụ",
+"Tono traído de Practica": "Ụda e si na Practica weta"
 });

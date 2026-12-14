@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "ዋና ልኬት",
 "Menor": "አነስተኛ ልኬት",
 "Cromática": "Chromatic ልኬት",
-"Clavadas": "ምቶች"
+"Clavadas": "ምቶች",
+"Tono traído de Practica": "ከPractica የመጣ ቁልፍ"
 });

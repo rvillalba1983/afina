@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Major nga sukdanan",
 "Menor": "Minor nga sukdanan",
 "Cromática": "Chromatic scale",
-"Clavadas": "Mga hit"
+"Clavadas": "Mga hit",
+"Tono traído de Practica": "Tono nga gidala gikan sa Practica"
 });

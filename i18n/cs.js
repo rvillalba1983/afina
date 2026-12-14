@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Hlavní měřítko",
 "Menor": "Menší měřítko",
 "Cromática": "Chromatická stupnice",
-"Clavadas": "Hity"
+"Clavadas": "Hity",
+"Tono traído de Practica": "Tónina přenesená z Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Major mittakaava",
 "Menor": "Pieni mittakaava",
 "Cromática": "Kromaattinen asteikko",
-"Clavadas": "Osumat"
+"Clavadas": "Osumat",
+"Tono traído de Practica": "Sävellaji tuotu Practicasta"
 });

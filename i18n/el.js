@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Κύρια κλίμακα",
 "Menor": "Μικρή κλίμακα",
 "Cromática": "Χρωματική κλίμακα",
-"Clavadas": "Επιτυχίες"
+"Clavadas": "Επιτυχίες",
+"Tono traído de Practica": "Τονικότητα από το Practica"
 });

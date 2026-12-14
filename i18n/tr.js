@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Büyük ölçek",
 "Menor": "Küçük ölçek",
 "Cromática": "Kromatik ölçek",
-"Clavadas": "İsabetler"
+"Clavadas": "İsabetler",
+"Tono traído de Practica": "Practica'dan gelen ton"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mueve el deslizador hasta que no batan": "움직임이 멈출 때까지 슬라이더를 움직여 보세요.",
 "¡Perfecto! Te has quedado a menos de {0} cent": "완벽해요! {0}센트 이내로 받았습니다",
 "Te has quedado a {0} cents": "{0}센트 할인됨",
-"Error medio: {0} cents": "평균 오류: {0}센트"
+"Error medio: {0} cents": "평균 오류: {0}센트",
+"Tono traído de Practica": "Practica에서 가져온 키"
 });

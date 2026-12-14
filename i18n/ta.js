@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "பெரிய அளவு",
 "Menor": "சிறிய அளவு",
 "Cromática": "வண்ண அளவுகோல்",
-"Clavadas": "ஹிட்ஸ்"
+"Clavadas": "ஹிட்ஸ்",
+"Tono traído de Practica": "Practica-விலிருந்து வந்த சுருதி"
 });

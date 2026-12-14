@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Babban ma'auni",
 "Menor": "Ƙananan ma'auni",
 "Cromática": "Ma'aunin Chromatic",
-"Clavadas": "Hits"
+"Clavadas": "Hits",
+"Tono traído de Practica": "Murya da aka kawo daga Practica"
 });

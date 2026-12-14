@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "প্রধান স্কেল",
 "Menor": "ক্ষুদ্র স্কেল",
 "Cromática": "রঙিন স্কেল",
-"Clavadas": "হিট"
+"Clavadas": "হিট",
+"Tono traído de Practica": "Practica থেকে আনা স্কেল"
 });

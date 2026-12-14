@@ -400,5 +400,6 @@ I18N.add({
 "Mueve el deslizador hasta que no batan": "Move the slider until they stop beating",
 "¡Perfecto! Te has quedado a menos de {0} cent": "Perfect! You got within {0} cent",
 "Te has quedado a {0} cents": "You were {0} cents off",
-"Error medio: {0} cents": "Average error: {0} cents"
+"Error medio: {0} cents": "Average error: {0} cents",
+"Tono traído de Practica": "Key brought from Practica"
 });

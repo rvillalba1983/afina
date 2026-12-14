@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "ਮੁੱਖ ਪੈਮਾਨਾ",
 "Menor": "ਮਾਮੂਲੀ ਪੈਮਾਨੇ",
 "Cromática": "ਰੰਗੀਨ ਸਕੇਲ",
-"Clavadas": "ਹਿੱਟ"
+"Clavadas": "ਹਿੱਟ",
+"Tono traído de Practica": "Practica ਤੋਂ ਲਿਆਂਦਾ ਸੁਰ"
 });

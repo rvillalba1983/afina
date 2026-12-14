@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Escala maior",
 "Menor": "Escala menor",
 "Cromática": "Escala cromática",
-"Clavadas": "Acessos"
+"Clavadas": "Acessos",
+"Tono traído de Practica": "Tom trazido do Practica"
 });

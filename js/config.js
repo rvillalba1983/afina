@@ -18,3 +18,4 @@ window.MusicaApp = {
   instrumentos: null,
   instrumento: 'cromatico'
 };
+window.MusicaApp.version = ((document.currentScript && document.currentScript.src) || '').split('v=')[1] || '1';   // los diccionarios i18n/ van con la versión de config.js

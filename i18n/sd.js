@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "وڏي پيماني تي",
 "Menor": "ننڍي پيماني تي",
 "Cromática": "رنگ جي ماپ",
-"Clavadas": "مارو"
+"Clavadas": "مارو",
+"Tono traído de Practica": "Practica مان آندل سُر"
 });

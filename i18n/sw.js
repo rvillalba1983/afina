@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Kiwango kikubwa",
 "Menor": "Kiwango kidogo",
 "Cromática": "Mizani ya Chromatic",
-"Clavadas": "Vipigo"
+"Clavadas": "Vipigo",
+"Tono traído de Practica": "Ufunguo ulioletwa kutoka Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "ପ୍ରମୁଖ ସ୍କେଲ୍ |",
 "Menor": "ଛୋଟ ସ୍କେଲ୍ |",
 "Cromática": "କ୍ରୋମାଟିକ୍ ସ୍କେଲ୍ |",
-"Clavadas": "ହିଟ୍"
+"Clavadas": "ହିଟ୍",
+"Tono traído de Practica": "Practica ରୁ ଅଣାଯାଇଥିବା ସ୍ୱର"
 });

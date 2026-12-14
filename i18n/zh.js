@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "大调规模",
 "Menor": "小规模",
 "Cromática": "半音音阶",
-"Clavadas": "点击数"
+"Clavadas": "点击数",
+"Tono traído de Practica": "来自 Practica 的调"
 });

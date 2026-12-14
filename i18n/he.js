@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "סולם עיקרי",
 "Menor": "סולם מינור",
 "Cromática": "סולם כרומטי",
-"Clavadas": "להיטים"
+"Clavadas": "להיטים",
+"Tono traído de Practica": "סולם שהגיע מ-Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Grote schaal",
 "Menor": "Kleine schaal",
 "Cromática": "Chromatische schaal",
-"Clavadas": "Hits"
+"Clavadas": "Hits",
+"Tono traído de Practica": "Toonsoort meegebracht uit Practica"
 });

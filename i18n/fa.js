@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "مقیاس اصلی",
 "Menor": "مقیاس جزئی",
 "Cromática": "مقیاس کروماتیک",
-"Clavadas": "بازدیدها"
+"Clavadas": "بازدیدها",
+"Tono traído de Practica": "گام آورده‌شده از Practica"
 });

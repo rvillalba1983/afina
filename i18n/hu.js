@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Major skála",
 "Menor": "Kis léptékű",
 "Cromática": "Kromatikus skála",
-"Clavadas": "Találatok"
+"Clavadas": "Találatok",
+"Tono traído de Practica": "Hangnem a Practicából"
 });

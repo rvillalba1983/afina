@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "പ്രധാന സ്കെയിൽ",
 "Menor": "മൈനർ സ്കെയിൽ",
 "Cromática": "ക്രോമാറ്റിക് സ്കെയിൽ",
-"Clavadas": "ഹിറ്റുകൾ"
+"Clavadas": "ഹിറ്റുകൾ",
+"Tono traído de Practica": "Practica-യിൽ നിന്ന് കൊണ്ടുവന്ന ശ്രുതി"
 });

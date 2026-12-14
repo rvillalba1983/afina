@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Scala maggiore",
 "Menor": "Scala minore",
 "Cromática": "Scala cromatica",
-"Clavadas": "Colpi"
+"Clavadas": "Colpi",
+"Tono traído de Practica": "Tonalità portata da Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "મુખ્ય સ્કેલ",
 "Menor": "માઇનોર સ્કેલ",
 "Cromática": "રંગીન સ્કેલ",
-"Clavadas": "હિટ"
+"Clavadas": "હિટ",
+"Tono traído de Practica": "Practica માંથી લાવેલો સૂર"
 });
