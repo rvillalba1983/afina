@@ -4,11 +4,16 @@
  * (las de serie de js/afinaciones.js y las propias, sin límite, guardadas en el navegador
  * y que se pueden compartir con un enlace).
  * Emite 'afinador:nota' {midi, frec, cents} para quien lo quiera (bordón: «fijar esta nota»).
+ * Cuerda automática (14-dic): reconoce sola qué cuerda (o nota) estás afinando en cualquier instrumento,
+ * con tolerancia a errores de octava y sin saltar entre cuerdas; marca las que ya están afinadas y cronometra.
+ * Emite 'afinador:completo' {segundos, instrumento, afinacion, cuerdas} al dejar todas afinadas.
+ * Expone Musica.afinador {actual(), frecDe(midi), instrumento()} para los ejercicios.
  */
 (function () {
   'use strict';
   const M = window.Musica, A = window.Afinaciones, N = M.notas;
   const aj = M.ajustes;
+  M.tiempoCorto = M.tiempoCorto || (s => { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); });
 
   // ---------- afinaciones propias ----------
   const Propias = {
@@ -73,6 +78,7 @@
           </svg>
           <canvas class="afi-estrobo" width="600" height="150" hidden></canvas>
           <p class="afi-transp" hidden></p>
+          <p class="afi-cuerda-txt" hidden><b></b> <span class="afi-modo"></span></p>
           <p class="afi-pista" aria-live="polite">Pulsa «Escuchar» y toca una nota.</p>
           <button type="button" class="btn peque afi-a-bordon" hidden title="Deja sonar esta nota como bordón">Esta nota al bordón</button>
           <div class="afi-vista" role="group" aria-label="Vista">
@@ -90,7 +96,8 @@
           </label>
         </div>
         <div class="afi-cuerdas" role="group" aria-label="Cuerdas: toca una para oírla"></div>
-        <p class="nota afi-cuerdas-ayuda">Toca una cuerda para oír su nota. Con el micro encendido se ilumina la que estás afinando; si eliges una, se queda fija en ella.</p>
+        <div class="afi-progreso" hidden aria-live="polite"><span class="afi-prog-txt"></span><button type="button" class="btn peque afi-otra-vez">Volver a empezar</button></div>
+        <p class="nota afi-cuerdas-ayuda">No hace falta elegir cuerda: con el micro encendido, Afina reconoce sola la que estás tocando y la ilumina. Las que dejas afinadas se marcan con ✓. Toca una cuerda en la pantalla para oír su nota; si la eliges, se queda fija en ella.</p>
         <details class="afi-ajustes">
           <summary>La de referencia, temperamento y notación</summary>
           <div class="fila-campos">
@@ -173,7 +180,7 @@
     function elegir(ins, af) {
       insId = ins; afId = af == null ? null : af;
       aj.set('afi-ins', insId); aj.set('afi-af', afId);
-      fija = null; pintarIns(); pintarCuerdas();
+      fija = null; pintarIns(); pintarCuerdas(); reiniciarListas();
     }
 
     function pintarIns() {
@@ -221,13 +228,15 @@
         b.className = 'cuerda';
         b.dataset.i = i;
         b.setAttribute('translate', 'no');
-        b.innerHTML = `<small>${a.notas.length - i}</small><b>${N.nombre(n, { octava: false })}</b><i>${Math.floor(n / 12) - 1}</i>`;
+        b.innerHTML = `<small>${a.notas.length - i}</small><b>${N.nombre(n, { octava: false })}</b><i>${Math.floor(n / 12) - 1}</i><em class="ok" aria-hidden="true">✓</em>`;
+        b.classList.toggle('lista', listas.has(i));
         b.title = 'Cuerda ' + (a.notas.length - i) + ' · ' + frecDe(n).toFixed(2) + ' Hz';
         b.setAttribute('aria-pressed', fija === i ? 'true' : 'false');
         b.addEventListener('click', () => {
           Sintes.pulsar(frecDe(n), { vol: 0.55 });
           fija = fija === i ? null : i;
           cuerdasEl.querySelectorAll('.cuerda').forEach((c, j) => c.setAttribute('aria-pressed', fija === j ? 'true' : 'false'));
+          pintarModo();
         });
         cuerdasEl.appendChild(b);
       });
@@ -280,38 +289,130 @@
     const hist = [];
     let centsSuave = 0, mostrado = null;
 
+    // ---------- cuerda automática ----------
+    // La más cercana en cents; si la nota queda lejos de todas (más de 3 semitonos), se prueba una octava
+    // arriba y abajo (en graves el micro a veces oye el armónico, o la fundamental se pierde).
+    function candidata(f, notas) {
+      const mejor = ff => {
+        let i = 0, d = 1e9;
+        notas.forEach((n, j) => { const c = Math.abs(1200 * Math.log2(ff / frecDe(n))); if (c < d - 0.5) { d = c; i = j; } });
+        return { i, d, f: ff };
+      };
+      let r = mejor(f);
+      if (r.d > 300) [f / 2, f * 2].forEach(ff => { const o = mejor(ff); if (o.d < 100 && o.d < r.d) r = o; });
+      return r;
+    }
+    let cuerdaAuto = null, rivalN = 0;
+    // No salta de cuerda por una lectura suelta: cambia si la nueva gana claramente varias veces seguidas,
+    // o en el acto si la nota está ya muy lejos de la cuerda anterior (has pulsado otra).
+    function automatica(f, notas) {
+      const c = candidata(f, notas);
+      if (cuerdaAuto == null || cuerdaAuto >= notas.length || c.i === cuerdaAuto) { cuerdaAuto = c.i; rivalN = 0; return c; }
+      const dAct = Math.abs(1200 * Math.log2(c.f / frecDe(notas[cuerdaAuto])));
+      if (dAct > 350 || (dAct - c.d > 60 && ++rivalN >= 3)) { cuerdaAuto = c.i; rivalN = 0; return c; }
+      if (dAct - c.d <= 60) rivalN = 0;
+      return { i: cuerdaAuto, d: dAct, f: c.f };
+    }
+
+    // ---------- cuerdas afinadas y cronómetro ----------
+    const listas = new Set();
+    let tInicio = 0, tBien = 0, tMal = 0, cuerdaBien = -1, completo = false;
+    const progreso = $('.afi-progreso'), progTxt = $('.afi-prog-txt');
+    function reiniciarListas() {
+      listas.clear(); tInicio = 0; completo = false; cuerdaBien = -1;
+      cuerdasEl.querySelectorAll('.cuerda').forEach(c => c.classList.remove('lista'));
+      pintarProgreso();
+    }
+    function recordClave() { return 'afi-record:' + insId + ':' + (afId || ''); }
+    function pintarProgreso() {
+      const n = actual().notas.length;
+      progreso.hidden = !n || !parar;
+      if (!n) return;
+      const t = tInicio ? Math.round(((completo ? tFin : performance.now()) - tInicio) / 1000) : 0;
+      const rec = aj.get(recordClave(), null);
+      if (completo) progTxt.textContent = '¡Todo afinado en ' + M.tiempoCorto(t) + '!' + (rec != null ? ' Récord: ' + M.tiempoCorto(rec) : '');
+      else progTxt.textContent = 'Afinadas: ' + listas.size + ' de ' + n + (tInicio ? ' · ' + M.tiempoCorto(t) : '');
+    }
+    let tFin = 0;
+    // una cuerda queda «lista» tras 0,7 s seguidos a menos de 4 cents; se desmarca si luego se va más de 15
+    function seguirCuerda(i, cents, ahora) {
+      const n = actual().notas.length;
+      if (!tInicio) tInicio = ahora;
+      if (i !== cuerdaBien) { cuerdaBien = i; tBien = tMal = 0; }
+      const ac = Math.abs(cents);
+      if (ac < 4) { tMal = 0; if (!tBien) tBien = ahora; if (ahora - tBien > 700 && !listas.has(i)) marcar(i, true); }
+      else { tBien = 0; if (ac > 15 && listas.has(i)) { if (!tMal) tMal = ahora; if (ahora - tMal > 700) marcar(i, false); } }
+      if (!completo && listas.size === n && n > 0) {
+        completo = true; tFin = ahora;
+        const seg = Math.round((tFin - tInicio) / 1000);
+        const rec = aj.get(recordClave(), null);
+        const nuevo = rec == null || seg < rec;
+        if (nuevo) aj.set(recordClave(), seg);
+        M.aviso(nuevo && rec != null ? '¡Nuevo récord! Afinado en ' + M.tiempoCorto(seg) : '¡Todo afinado en ' + M.tiempoCorto(seg) + '!', 3500);
+        M.emitir('afinador:completo', { segundos: seg, instrumento: insId, afinacion: afId, cuerdas: n, record: nuevo });
+      }
+      pintarProgreso();
+    }
+    function marcar(i, si) {
+      if (si) listas.add(i); else { listas.delete(i); completo = false; }
+      const c = cuerdasEl.querySelectorAll('.cuerda')[i];
+      if (c) c.classList.toggle('lista', si);
+      if (si && navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+    }
+    $('.afi-otra-vez').addEventListener('click', reiniciarListas);
+
+    const cuerdaTxt = $('.afi-cuerda-txt');
+    function pintarModo(i) {
+      const a = actual();
+      if (!a.notas.length || i == null && fija == null) { cuerdaTxt.hidden = true; return; }
+      const k = fija != null ? fija : i;
+      cuerdaTxt.hidden = false;
+      cuerdaTxt.querySelector('b').textContent = 'Cuerda ' + (a.notas.length - k);
+      cuerdaTxt.querySelector('.afi-modo').textContent = fija != null ? 'fija' : 'automática';
+      cuerdaTxt.classList.toggle('fija', fija != null);
+    }
+
     function lectura(r) {
       const ahora = performance.now();
       if (r.frec > 0 && r.claridad > 0.86) {
+        // si la nota cambia de golpe (otra cuerda), se olvida lo anterior para responder enseguida
+        if (hist.length && Math.abs(1200 * Math.log2(r.frec / hist[hist.length - 1])) > 120) {
+          if (++salto >= 2) { hist.length = 0; salto = 0; } else { return; }
+        } else salto = 0;
         hist.push(r.frec); if (hist.length > 5) hist.shift();
         const orden = hist.slice().sort((a, b) => a - b);
-        const f = orden[Math.floor(orden.length / 2)];
-        // nota objetivo: la cuerda fija, la cuerda más cercana o la nota cromática más cercana
+        let f = orden[Math.floor(orden.length / 2)];
+        // nota objetivo: la cuerda fija, la cuerda que reconoce sola o la nota cromática más cercana
         const a = actual();
-        let midi;
+        let midi, cuerda = null;
         if (a.notas.length) {
-          if (fija != null) midi = a.notas[fija];
+          if (fija != null) { cuerda = fija; }
           else {
-            let best = 0, dmin = 1e9;
-            a.notas.forEach((n, i) => { const d = Math.abs(1200 * Math.log2(f / frecDe(n))); if (d < dmin) { dmin = d; best = i; } });
-            midi = a.notas[best];
-            cuerdasEl.querySelectorAll('.cuerda').forEach((c, j) => c.classList.toggle('oye', j === best));
+            const c = automatica(f, a.notas);
+            cuerda = c.i; f = c.f;
+            cuerdasEl.querySelectorAll('.cuerda').forEach((el, j) => el.classList.toggle('oye', j === cuerda));
           }
+          midi = a.notas[cuerda];
+          pintarModo(cuerda);
         } else midi = Math.round(N.midiDe(f) - A.desvio(temp, ((Math.round(N.midiDe(f)) % 12) + 12) % 12, raiz) / 100);
         const obj = frecDe(midi);
         let cents = 1200 * Math.log2(f / obj);
         if (mostrado !== midi) { centsSuave = cents; mostrado = midi; }
         centsSuave += (cents - centsSuave) * 0.45;
         pintarLectura(midi, f, centsSuave);
+        if (cuerda != null) seguirCuerda(cuerda, centsSuave, ahora);
         ultimo = ahora;
-        M.emitir('afinador:nota', { midi, frec: f, cents: centsSuave });
+        M.emitir('afinador:nota', { midi, frec: f, cents: centsSuave, cuerda });
       } else if (ahora - ultimo > 1600) {
         visor.dataset.estado = 'escucha';
-        hist.length = 0; mostrado = null;
+        hist.length = 0; mostrado = null; cuerdaAuto = null; cuerdaBien = -1;
         cuerdasEl.querySelectorAll('.cuerda.oye').forEach(c => c.classList.remove('oye'));
+        if (fija == null) cuerdaTxt.hidden = true;
+        pintarProgreso();
       }
       medidor = r.nivel;
     }
+    let salto = 0;
 
     let medidor = 0, centsVisor = 0, notaVisor = null;
     function pintarLectura(midi, f, cents) {
@@ -323,7 +424,7 @@
       centsEl.textContent = (cents > 0 ? '+' : cents < 0 ? '−' : '') + Math.abs(cents).toFixed(0) + ' cents';
       const ok = Math.abs(cents) < 3, cerca = Math.abs(cents) < 10;
       visor.dataset.estado = ok ? 'afinado' : cerca ? 'cerca' : 'lejos';
-      pista.textContent = ok ? 'Afinado' : cents < 0 ? 'Baja: sube un poco' : 'Alta: baja un poco';
+      pista.textContent = ok ? 'Afinado' : Math.abs(cents) > 50 ? (cents < 0 ? 'Muy baja: sube bastante' : 'Muy alta: baja bastante') : cents < 0 ? 'Baja: sube un poco' : 'Alta: baja un poco';
       mano.setAttribute('transform', `rotate(${(c / 50) * (90 - 14.3)} 150 150)`);
       centsVisor = cents; notaVisor = midi;
       aBordon.hidden = !M.herramientas.bordon;
@@ -370,6 +471,7 @@
         btn.querySelector('.txt').textContent = 'Parar';
         M.despierto(true);
         if (!raf) raf = requestAnimationFrame(dibujarEstrobo);
+        pintarProgreso();
       } catch (e) {
         pista.textContent = e.message || String(e);
         M.microfono.soltar('afinador');
@@ -386,6 +488,9 @@
       pista.textContent = 'Pulsa «Escuchar» y toca una nota.';
       btn.querySelector('.txt').textContent = 'Escuchar';
       cancelAnimationFrame(raf); raf = 0;
+      if (fija == null) cuerdaTxt.hidden = true;
+      cuerdasEl.querySelectorAll('.cuerda.oye').forEach(c => c.classList.remove('oye'));
+      tInicio = 0; if (!completo) { pintarProgreso(); } progreso.hidden = true;
     }
     btn.addEventListener('click', () => parar ? detener() : empezar());
     M.on('oculta', detener);
@@ -487,6 +592,8 @@
     }
     $('.tabla-frec').addEventListener('click', e => { const td = e.target.closest('td[data-m]'); if (td) Sintes.pulsar(frecDe(+td.dataset.m), { vol: 0.5 }); });
 
+    M.afinador = { actual, frecDe, instrumento: () => elInstrumento() };
+    M.emitir('afinador:listo');
     pintarIns(); pintarCuerdas(); pintarRaiz(); pintarNotacion(); ponerVista(vista); pintarPropias(); pintarLa();
     visor.dataset.estado = 'parado';
     if (llegada) sec.querySelector('.afi-propias').open = true;
