@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "メジャースケール",
 "Menor": "マイナースケール",
 "Cromática": "半音階",
-"Clavadas": "ヒット曲"
+"Clavadas": "ヒット曲",
+"Tono traído de Practica": "Practicaから届いたキー"
 });

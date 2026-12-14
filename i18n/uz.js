@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Katta masshtab",
 "Menor": "Kichik o'lchov",
 "Cromática": "Xromatik shkala",
-"Clavadas": "Xitlar"
+"Clavadas": "Xitlar",
+"Tono traído de Practica": "Practica'dan olingan ton"
 });

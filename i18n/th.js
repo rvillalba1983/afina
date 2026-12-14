@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "ระดับเมเจอร์",
 "Menor": "ระดับไมเนอร์",
 "Cromática": "สเกลสี",
-"Clavadas": "ฮิต"
+"Clavadas": "ฮิต",
+"Tono traído de Practica": "คีย์ที่ส่งมาจาก Practica"
 });

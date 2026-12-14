@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "ಮೇಜರ್ ಸ್ಕೇಲ್",
 "Menor": "ಸಣ್ಣ ಪ್ರಮಾಣದ",
 "Cromática": "ಕ್ರೋಮ್ಯಾಟಿಕ್ ಸ್ಕೇಲ್",
-"Clavadas": "ಹಿಟ್ಸ್"
+"Clavadas": "ಹಿಟ್ಸ್",
+"Tono traído de Practica": "Practica ದಿಂದ ಬಂದ ಶ್ರುತಿ"
 });

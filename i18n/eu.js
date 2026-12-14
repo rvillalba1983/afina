@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Eskala nagusia",
 "Menor": "Eskala txikia",
 "Cromática": "Eskala kromatikoa",
-"Clavadas": "Hits"
+"Clavadas": "Hits",
+"Tono traído de Practica": "Practicatik ekarritako tonua"
 });

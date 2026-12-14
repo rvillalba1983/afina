@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Scara majoră",
 "Menor": "Scară minoră",
 "Cromática": "Scala cromatică",
-"Clavadas": "Hituri"
+"Clavadas": "Hituri",
+"Tono traído de Practica": "Tonalitate adusă din Practica"
 });

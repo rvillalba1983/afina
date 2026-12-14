@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "మేజర్ స్కేల్",
 "Menor": "చిన్న స్థాయి",
 "Cromática": "క్రోమాటిక్ స్కేల్",
-"Clavadas": "హిట్స్"
+"Clavadas": "హిట్స్",
+"Tono traído de Practica": "Practica నుండి వచ్చిన శ్రుతి"
 });

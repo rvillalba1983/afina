@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "نطاق كبير",
 "Menor": "مقياس طفيف",
 "Cromática": "مقياس لوني",
-"Clavadas": "الزيارات"
+"Clavadas": "الزيارات",
+"Tono traído de Practica": "مقام قادم من Practica"
 });

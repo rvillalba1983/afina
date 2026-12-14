@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "प्रमुख पैमाने पर",
 "Menor": "माइनर स्केल पर",
 "Cromática": "रंगीन पैमाने पर",
-"Clavadas": "हिट्स"
+"Clavadas": "हिट्स",
+"Tono traído de Practica": "Practica सँ आनल सुर"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "بڑا پیمانہ",
 "Menor": "معمولی پیمانہ",
 "Cromática": "رنگین پیمانہ",
-"Clavadas": "ہٹ"
+"Clavadas": "ہٹ",
+"Tono traído de Practica": "Practica سے لایا گیا سُر"
 });

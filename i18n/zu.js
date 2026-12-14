@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Isikali esikhulu",
 "Menor": "Isikali esincane",
 "Cromática": "Isikali se-Chromatic",
-"Clavadas": "Amahithi"
+"Clavadas": "Amahithi",
+"Tono traído de Practica": "Ukhiye olethwe kusuka ku-Practica"
 });

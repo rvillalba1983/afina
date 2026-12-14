@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Skala utama",
 "Menor": "Skala leutik",
 "Cromática": "Skala kromatis",
-"Clavadas": "Hits"
+"Clavadas": "Hits",
+"Tono traído de Practica": "Nada dibawa ti Practica"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Dur-Tonleiter",
 "Menor": "Moll-Tonleiter",
 "Cromática": "Chromatische Skala",
-"Clavadas": "Treffer"
+"Clavadas": "Treffer",
+"Tono traído de Practica": "Tonart aus Practica übernommen"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Мажорный масштаб",
 "Menor": "Минорный масштаб",
 "Cromática": "Хроматическая шкала",
-"Clavadas": "Хиты"
+"Clavadas": "Хиты",
+"Tono traído de Practica": "Тональность из Practica"
 });

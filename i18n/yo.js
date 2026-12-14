@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Iwọn nla",
 "Menor": "Iwọn kekere",
 "Cromática": "Iwọn Chromatic",
-"Clavadas": "Deba"
+"Clavadas": "Deba",
+"Tono traído de Practica": "Ohùn tí a mú wá láti Practica"
 });

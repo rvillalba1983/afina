@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "प्रमुख स्केल",
 "Menor": "माइनर स्केल",
 "Cromática": "क्रोमेटिक स्केल",
-"Clavadas": "हिटहरू"
+"Clavadas": "हिटहरू",
+"Tono traído de Practica": "Practica बाट ल्याइएको सुर"
 });

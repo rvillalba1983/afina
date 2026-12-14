@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Мажорний звукоряд",
 "Menor": "Мінорна гама",
 "Cromática": "Хроматична гама",
-"Clavadas": "Хіти"
+"Clavadas": "Хіти",
+"Tono traído de Practica": "Тональність із Practica"
 });

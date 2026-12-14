@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "प्रमुख पैमाना पर बा",
 "Menor": "मामूली पैमाना पर बा",
 "Cromática": "रंगीन पैमाना पर बा",
-"Clavadas": "हिट हो गइल बा"
+"Clavadas": "हिट हो गइल बा",
+"Tono traído de Practica": "Practica से आइल सुर"
 });

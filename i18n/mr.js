@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "प्रमुख प्रमाण",
 "Menor": "किरकोळ प्रमाण",
 "Cromática": "रंगीत स्केल",
-"Clavadas": "हिट्स"
+"Clavadas": "हिट्स",
+"Tono traído de Practica": "Practica मधून आणलेला सूर"
 });

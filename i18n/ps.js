@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "لوی پیمانه",
 "Menor": "کوچنۍ پیمانه",
 "Cromática": "کروماتیک پیمانه",
-"Clavadas": "هټ"
+"Clavadas": "هټ",
+"Tono traído de Practica": "له Practica څخه راوړل شوی سُر"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Skala główna",
 "Menor": "Niewielka skala",
 "Cromática": "Skala chromatyczna",
-"Clavadas": "Hity"
+"Clavadas": "Hity",
+"Tono traído de Practica": "Tonacja przeniesiona z Practica"
 });

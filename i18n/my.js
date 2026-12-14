@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "မေဂျာစကေး",
 "Menor": "အသေးစားစကေး",
 "Cromática": "Chromatic အတိုင်းအတာ",
-"Clavadas": "hits"
+"Clavadas": "hits",
+"Tono traído de Practica": "Practica မှ ယူလာသော အသံ"
 });

@@ -400,5 +400,6 @@ I18N.add({
 "Mayor": "Escala major",
 "Menor": "Escala menor",
 "Cromática": "Escala cromàtica",
-"Clavadas": "Encerts"
+"Clavadas": "Encerts",
+"Tono traído de Practica": "To portat de Practica"
 });

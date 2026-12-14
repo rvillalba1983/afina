@@ -168,7 +168,7 @@
       pc = llega; pintarTeclas(); guardar();
       const bl = sec.closest('section') || sec;
       bl.classList.remove('recibe'); void bl.offsetWidth; bl.classList.add('recibe');
-      setTimeout(() => M.aviso(tr('Tono traído de Practica') + ': ' + N.clase(pc) + '. ' + tr('Pulsa Bordón continuo para que suene.'), 7000), 400);
+      setTimeout(() => M.aviso(tr('Tono traído de Practica') + ': ' + N.clase(pc) + ' · ▶ ' + tr('Bordón continuo'), 7000), 400);
     }
   }
 
