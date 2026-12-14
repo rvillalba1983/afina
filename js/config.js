@@ -9,7 +9,7 @@ window.MusicaApp = {
   instalarTitulo: 'Instala Afina en tu ordenador o móvil; funciona sin conexión',
 
   // Utilidades que salen, en este orden (ids de Musica.registrar)
-  herramientas: ['afinador', 'bordon', 'voz'],
+  herramientas: ['afinador', 'bordon', 'voz', 'grabaciones'],
 
   laDefecto: 440,
   notacion: null,                   // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
