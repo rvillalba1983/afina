@@ -16,6 +16,10 @@ Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`pyt
 y abrir `http://localhost:8765/afina/`. En Chrome se puede simular el micrófono con
 `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture=archivo.wav`.
 
+## Configuración
+
+Pages y lo demás que se configura fuera del código: [docs/CONFIGURACION.md](docs/CONFIGURACION.md).
+
 ## Licencia
 
 El código propio de este proyecto se publica bajo la **BSD Zero Clause License

@@ -9,19 +9,13 @@ window.MusicaApp = {
   instalarTitulo: 'Instala Afina en tu ordenador o móvil; funciona sin conexión',
 
   // Utilidades que salen, en este orden (ids de Musica.registrar)
-  herramientas: ['afinador', 'bordon', 'voz'],
+  herramientas: ['afinador', 'bordon', 'voz', 'grabaciones', 'ejercicios'],
 
   laDefecto: 440,
   notacion: null,                   // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma
 
   // Afinador: instrumentos que se ofrecen (ids de js/afinaciones.js; null = los 50) y el de partida
   instrumentos: null,
-  instrumento: 'cromatico',
-
-  hermanas: [
-    { nombre: 'Metrónomo flamenco', url: '/metronomo-flamenco/' },
-    { nombre: 'Metrónomo latino', url: '/metronomo-latino/' },
-    { nombre: 'Metrónomo de canción de autor', url: '/metronomo-cancion-autor/' },
-    { nombre: 'Metrónomo de estilos', url: '/metronomo-estilos/' }
-  ]
+  instrumento: 'cromatico'
 };
+window.MusicaApp.version = ((document.currentScript && document.currentScript.src) || '').split('v=')[1] || '1';   // los diccionarios i18n/ van con la versión de config.js

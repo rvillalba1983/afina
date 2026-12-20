@@ -3,11 +3,12 @@
  * Toca una nota corta para afinar a oído o deja sonar un bordón continuo (con quinta y octava grave)
  * para estudiar entonación. Usa el La del afinador.
  * Emite 'bordon:nota' {midi, sonando} (la voz lo usa como nota objetivo).
- * Recibe 'a:bordon' {midi} para fijar la nota desde otra utilidad.
+ * Recibe 'a:bordon' {midi} para fijar la nota desde otra utilidad, y ?nota=0…11 desde Practica.
  */
 (function () {
   'use strict';
   const M = window.Musica, N = M.notas, aj = M.ajustes;
+  const tr = t => (window.I18N && t ? I18N.t(t) : t);
 
   M.registrar({
     id: 'bordon',
@@ -159,5 +160,23 @@
 
     pintarTeclas(); pintarTipo(); pintar();
     setTimeout(() => M.emitir('bordon:nota', { midi: midi(), sonando: false }), 0);
+
+    // Lito, 14-dic: Practica manda aquí el tono de su canción (?nota=0…11, en la octava que ya tengas).
+    // No suena solo: el navegador no deja sonar sin un toque, así que se avisa de pulsar el bordón.
+    const llega = recibirNota();
+    if (llega != null) {
+      pc = llega; pintarTeclas(); guardar();
+      const bl = sec.closest('section') || sec;
+      bl.classList.remove('recibe'); void bl.offsetWidth; bl.classList.add('recibe');
+      setTimeout(() => M.aviso(tr('Tono traído de Practica') + ': ' + N.clase(pc) + ' · ▶ ' + tr('Bordón continuo'), 7000), 400);
+    }
+  }
+
+  function recibirNota() {
+    const u = new URL(location.href), q = u.searchParams.get('nota');
+    if (q == null) return null;
+    u.searchParams.delete('nota');
+    try { history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
+    return /^\d{1,2}$/.test(q) && +q < 12 ? +q : null;
   }
 })();
