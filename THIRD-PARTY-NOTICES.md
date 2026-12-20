@@ -7,9 +7,8 @@ El código propio de Afina está bajo 0BSD (ver `LICENSE`). Los componentes de e
 |---|---|---|---|---|
 | Código común de las apps (`/musica-comun/v1/base`, `/musica-comun/v1/utilidades`) | dependencia propia | la de [musica-comun](https://github.com/rvillalba1983/musica-comun) (mismo autor) | rvillalba1983/musica-comun | se carga desde `/musica-comun/v1/…` |
 | lamejs (codificar grabaciones en MP3) | dependencia | LGPL-3.0 | https://github.com/zhuker/lamejs | lo carga musica-comun al grabar; no está en este repo |
-| Young Serif | recurso (tipografía) | OFL-1.1 | Google Fonts | `index.html` (enlace a fonts.googleapis.com) |
-| Atkinson Hyperlegible | recurso (tipografía) | OFL-1.1 | Google Fonts / Braille Institute | `index.html` (enlace a fonts.googleapis.com) |
-| Google Fonts | servicio | Términos de Google | https://fonts.google.com | sirve las tipografías anteriores |
+| Young Serif | recurso (tipografía) | OFL-1.1 | Google Fonts | servida desde `/musica-comun/v1/fuentes/young-serif/` (con OFL.txt) |
+| Atkinson Hyperlegible | recurso (tipografía) | OFL-1.1 | Braille Institute | servida desde `/musica-comun/v1/fuentes/atkinson-hyperlegible/` (con OFL.txt) |
 | Supabase | servicio | Términos de Supabase | https://supabase.com | sesión, métricas anónimas y datos compartidos (vía musica-comun); un fork debe usar su propio proyecto |
 | Iconos e ilustración (`img/`) | recurso | propios del autor, 0BSD | — | `img/` |
 | Algoritmo McLeod (detección de tono) | referencia | publicación científica; implementación propia | https://www.cs.otago.ac.nz/research/publications/oucs-2008-03.pdf | `js/afinador.js` |
