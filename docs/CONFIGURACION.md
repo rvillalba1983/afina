@@ -8,7 +8,6 @@ La configuración común a todas las apps (Supabase, Google, Redirect URLs, cóm
 - Web: https://rvillalba1983.github.io/afina/
 - Settings → Pages → Deploy from a branch → `main` / (root). Sin GitHub Actions ni secretos.
 - Necesita que `musica-comun` esté publicado en el mismo dominio: carga el código común desde `/musica-comun/v1/…`.
-- Ojo: la rama por defecto del repo en GitHub es `claude/project-thread-hs5qw2`; debería ser `main` (Settings → General → Default branch).
 
 ## Supabase
 
