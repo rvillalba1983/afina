@@ -15,3 +15,12 @@ Usa el código común de [musica-comun](https://github.com/rvillalba1983/musica-
 Probar en local: servir la carpeta que contiene este repo y `musica-comun` (`python3 -m http.server 8765`)
 y abrir `http://localhost:8765/afina/`. En Chrome se puede simular el micrófono con
 `--use-fake-device-for-media-stream --use-file-for-fake-audio-capture=archivo.wav`.
+
+## Licencia
+
+El código propio de este proyecto se publica bajo la **BSD Zero Clause License
+(0BSD)**: puedes usarlo, copiarlo, modificarlo, venderlo e incluirlo en productos
+cerrados sin pedir permiso, sin pagar y sin tener que citar al autor. Ver [LICENSE](LICENSE).
+
+Las dependencias y recursos de terceros (tipografías, sonidos, librerías, voces…)
+**mantienen su propia licencia**: ver [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
