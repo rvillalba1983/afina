@@ -7,6 +7,7 @@
  * Cuerda automática (14-dic): reconoce sola qué cuerda (o nota) estás afinando en cualquier instrumento,
  * con tolerancia a errores de octava y sin saltar entre cuerdas; marca las que ya están afinadas y cronometra.
  * Emite 'afinador:completo' {segundos, instrumento, afinacion, cuerdas} al dejar todas afinadas.
+ * Emite 'afinador:instrumento' al cambiar de instrumento o de afinación (lo usa «Tus cuerdas»).
  * Expone Musica.afinador {actual(), frecDe(midi), instrumento()} para los ejercicios.
  */
 (function () {
@@ -181,6 +182,7 @@
       insId = ins; afId = af == null ? null : af;
       aj.set('afi-ins', insId); aj.set('afi-af', afId);
       fija = null; pintarIns(); pintarCuerdas(); reiniciarListas();
+      M.emitir('afinador:instrumento');
     }
 
     function pintarIns() {

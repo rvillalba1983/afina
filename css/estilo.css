@@ -111,7 +111,7 @@ main { padding: 26px 0 10px; }
 .conmutar[aria-pressed="true"], .chips button[aria-pressed="true"] { background: var(--laton); border-color: var(--laton); color: var(--ebano); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { min-height: 38px; padding: 6px 12px; font-size: .92rem; }
-.campo { display: flex; flex-direction: column; gap: 5px; font-size: .85rem; font-weight: 700; color: var(--tinta-2); }
+.campo { display: flex; flex-direction: column; gap: 5px; font-size: .85rem; font-weight: 700; color: var(--tinta-2); min-width: 0; }
 .campo select, .campo input[type=text] {
   min-height: 44px; border: 1px solid var(--borde); border-radius: 12px; background: #fff; padding: 8px 12px; color: var(--tinta); font-weight: 400; font-size: 1rem; max-width: 100%;
 }
