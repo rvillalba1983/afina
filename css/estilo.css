@@ -243,9 +243,9 @@ details > summary::-webkit-details-marker { display: none; }
   .hero { padding-top: 40px; }
   .hero-texto { padding-right: 0; }
   .taller { position: relative; right: auto; top: auto; display: block; width: min(260px, 70%); margin: 8px auto -4px; }
-  .indice { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 10px; position: sticky; }
-  .indice::-webkit-scrollbar { display: none; }
-  .ind { flex: none; }
+  .indice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }      /* sin deslizar de lado: se ven todas */
+  .ind { padding: 9px 11px; border-radius: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+  .ind > span:last-child { min-width: 0; }
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 20px); }
