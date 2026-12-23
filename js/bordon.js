@@ -91,6 +91,7 @@
       $('.bor-sostener .txt').textContent = sonando ? 'Parar el bordón' : 'Bordón continuo';
       $('.bor-sostener').classList.toggle('sonando', !!sonando);
       sec.classList.toggle('activo', !!sonando);
+      if (M.marcarSeccion) M.marcarSeccion('bordon', !!sonando);
     }
     function guardar() {
       aj.set('bor-pc', pc); aj.set('bor-oct', oct); aj.set('bor-tipo', tipo);
