@@ -10,6 +10,8 @@ window.MusicaApp = {
 
   // Utilidades que salen, en este orden (ids de Musica.registrar)
   herramientas: ['afinador', 'cuerdas', 'bordon', 'voz', 'grabaciones', 'ejercicios'],
+  // Una por pantalla, con menú abajo en el móvil (menu-abajo.js); las de «mas» van dentro de «Más»
+  menuAbajo: { nombres: { bordon: 'Bordón', voz: 'Voz' }, mas: ['cuerdas', 'grabaciones'] },
 
   laDefecto: 440,
   notacion: null,                   // 'latina' (Do Re Mi), 'anglo' (C D E) o null = según el idioma

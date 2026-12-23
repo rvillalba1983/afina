@@ -360,3 +360,18 @@ details > summary::-webkit-details-marker { display: none; }
   .ej-cinta { flex-direction: column; }
   .ej-siguen { font-size: 1.15rem; }
 }
+
+/* ---------- una utilidad por pantalla (menu-abajo.js) ---------- */
+.con-menu { --mab-fondo: var(--ebano); --mab-tinta: #D9CBB1; --mab-aqui: var(--laton); --mab-aqui-tinta: var(--ebano); --mab-punto: var(--ok-luz); }
+.afi-elige { display: flex; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 12px; }
+.afi-elige .campo { flex: 1 1 200px; }
+@media (max-width: 560px) { .afi-elige .campo { flex: 1 1 130px; min-width: 0; } .afi-elige select { width: 100%; } }
+@media (max-width: 760px) {
+  /* el afinador, entero en la primera pantalla: elegir, aguja y «Escuchar» */
+  #h-afinador .bloque-cab { margin-bottom: 10px; }
+  #h-afinador .bloque-cab p { display: none; }
+  .afi-elige { margin-bottom: 10px; }
+  .afi-visor { padding-top: 8px; }
+  .afi-aguja { width: min(300px, 100%); }
+}
+@media (pointer: coarse), (max-width: 760px) { .btn.peque, .chips button, .afi-vista button { min-height: 42px; } }

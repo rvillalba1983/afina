@@ -65,6 +65,14 @@
   function crear(sec) {
     sec.innerHTML = `
       <div class="afi">
+        <div class="afi-elige">
+          <label class="campo">Instrumento
+            <select class="afi-ins"></select>
+          </label>
+          <label class="campo afi-af-c">Afinación
+            <select class="afi-af"></select>
+          </label>
+        </div>
         <div class="afi-visor" data-estado="parado">
           <div class="afi-nota" translate="no"><b class="afi-nombre">—</b><sub class="afi-oct"></sub></div>
           <div class="afi-datos"><span class="afi-hz">— Hz</span><span class="afi-cents"></span></div>
@@ -89,12 +97,6 @@
         </div>
         <div class="afi-mando">
           <button type="button" class="btn principal afi-escuchar"><span class="pto"></span><span class="txt">Escuchar</span></button>
-          <label class="campo">Instrumento
-            <select class="afi-ins"></select>
-          </label>
-          <label class="campo afi-af-c">Afinación
-            <select class="afi-af"></select>
-          </label>
         </div>
         <div class="afi-cuerdas" role="group" aria-label="Cuerdas: toca una para oírla"></div>
         <div class="afi-progreso" hidden aria-live="polite"><span class="afi-prog-txt"></span><button type="button" class="btn peque afi-otra-vez">Volver a empezar</button></div>
@@ -496,6 +498,7 @@
     }
     btn.addEventListener('click', () => parar ? detener() : empezar());
     M.on('oculta', detener);
+    M.on('seccion', d => { if (d.antes === 'afinador') detener(); });      // al ir a otra utilidad, el micro se apaga
     M.on('a:afinador', d => { if (d && d.escuchar && !parar) empezar(); });
 
     // ---------- afinaciones propias ----------
@@ -514,7 +517,7 @@
           <button type="button" class="btn peque peligro borrar">Borrar</button></div>`);
         fila.querySelector('b').textContent = a.nombre;
         fila.querySelector('span').textContent = a.notas.map(n => N.nombre(n)).join(' ');
-        fila.querySelector('.usar').addEventListener('click', () => { elegir('propias', a.id); sec.querySelector('.afi-visor').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        fila.querySelector('.usar').addEventListener('click', () => { elegir('propias', a.id); scrollTo({ top: 0, behavior: 'smooth' }); });
         fila.querySelector('.editar').addEventListener('click', () => abrirEditor(a));
         fila.querySelector('.compartir').addEventListener('click', () => compartir(a));
         fila.querySelector('.borrar').addEventListener('click', () => {

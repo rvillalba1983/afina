@@ -199,6 +199,7 @@
     }
     btn.addEventListener('click', () => parar ? detener() : empezar());
     M.on('oculta', detener);
+    M.on('seccion', d => { if (d.antes === 'voz') detener(); });
 
     $('.voz-con-bordon').addEventListener('click', () => {
       if (bordonSuena) M.emitir('bordon:parar');
